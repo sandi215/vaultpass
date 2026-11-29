@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultPass — Prove you're eligible without showing your papers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b0e14; color: #e6e9f0; line-height: 1.6; }
+  header { padding: 64px 20px 40px; text-align: center; background: linear-gradient(160deg, #101828, #0b0e14 60%); }
+  h1 { font-size: 2.4rem; letter-spacing: -0.02em; }
+  h1 span { color: #f97316; }
+  .tag { color: #9aa4b2; max-width: 620px; margin: 12px auto 0; font-size: 1.1rem; }
+  .cta { display: inline-block; margin-top: 24px; padding: 12px 28px; background: #f97316; color: #111; font-weight: 700; border-radius: 999px; text-decoration: none; }
+  .cta.ghost { background: transparent; color: #e6e9f0; border: 1px solid #334155; margin-left: 10px; }
+  section { max-width: 760px; margin: 0 auto; padding: 36px 20px; }
+  h2 { font-size: 1.4rem; margin-bottom: 12px; }
+  .steps { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 18px; }
+  .card b { color: #f97316; }
+  code { background: #1f2937; padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
+  pre { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 0.85rem; margin-top: 10px; }
+  footer { text-align: center; color: #64748b; padding: 24px; font-size: 0.85rem; }
+  a { color: #fb923c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vault<span>Pass</span></h1>
+  <p class="tag">Prove you're eligible without showing your papers. Your identity record
+  lives sealed in a Terminal 3 TEE vault — verifiers ask yes/no questions and
+  get booleans back. They never see your data.</p>
+  <a class="cta" href="https://github.com/sandi215/vaultpass">Get the code</a>
+  <a class="cta ghost" href="https://dorahacks.io/hackathon/t3-build-scale-grant">DoraHacks: Terminal 3 Build+Scale</a>
+</header>
+
+<section>
+  <h2>The problem</h2>
+  <p>Crypto communities, airdrops and gig work keep asking for the same proof:
+  over 18? Resident in Indonesia? KYC verified? ID still valid? Today the
+  answer means sending a photo of your KTP or passport to a stranger — and
+  that copy lives forever in someone's chat log.</p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="card"><b>1. Seal it once.</b><br>You store your record in your
+    own T3N vault. It is encrypted in the enclave; only the VaultPass contract
+    can read it.</div>
+    <div class="card"><b>2. Grant one question.</b><br>You grant the VaultPass
+    agent exactly one function: <code>check</code>. It can never store, change
+    or delete your record.</div>
+    <div class="card"><b>3. Get booleans back.</b><br>A verifier asks
+    <code>min_age: 18, residency_in: ["ID"], kyc_verified: true</code> and gets
+    <code>{"min_age": true, ...}</code>. No name, no date, no number.</div>
+  </div>
+  <pre>{
+  "answers": {
+    "id_not_expired": true,
+    "id_type_in": true,
+    "kyc_verified": true,
+    "min_age": true,
+    "residency_in": true,
+    "tax_residency_in": true
+  }
+}</pre>
+</section>
+
+<section>
+  <h2>Why Terminal 3</h2>
+  <p>The check runs inside a Trusted Execution Environment on the T3 Network:
+  the contract code is public, the data stays sealed, and every call is
+  written to a tamper-evident activity log. The VaultPass agent has its own
+  <code>did:t3n</code> identity and a public ERC-8004 agent card — anyone can
+  verify what it is and what it is allowed to do.</p>
+</section>
+
+<section>
+  <h2>Try it (free, testnet)</h2>
+  <p>1. Claim a free test key at
+  <a href="https://www.terminal3.io/claim-page">terminal3.io/claim-page</a>
+  (sign in with your email — no approval wait).<br>
+  2. <code>git clone https://github.com/sandi215/vaultpass</code><br>
+  3. Follow <code>app/README</code>: connect, create your org + agent,
+  register the vault, store the fictional example record, run a check.</p>
+</section>
+
+<footer>VaultPass — built for the Terminal 3 Build+Scale Agent Micro Grant
+(DoraHacks). Contract: Apache-2.0, based on the Terminal 3 agent-vault-starter.
+Demo data is fictional.</footer>
+</body>
+</html>

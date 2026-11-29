@@ -1,0 +1,1 @@
+{"rules":{"id_not_expired":true,"id_type_in":["national_id_card","passport"],"kyc_verified":true,"min_age":18,"residency_in":["ID"],"tax_residency_in":["ID"]}}

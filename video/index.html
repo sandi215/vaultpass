@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="./gsap.min.js"></script>
+    <style>
+      :root { --ground: #0b0e14; --ink: #e6e9f0; --muted: #9aa4b2; --accent: #f97316; --accent2: #2dd4bf; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; position: relative; }
+      .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 110px; }
+      h1 { color: var(--ink); font-size: 96px; font-weight: 800; letter-spacing: -0.02em; }
+      h1 span { color: var(--accent); }
+      h2 { color: var(--accent); font-size: 44px; font-weight: 700; margin-top: 14px; }
+      p { color: var(--muted); font-size: 30px; margin-top: 22px; line-height: 1.45; }
+      p b { color: var(--ink); }
+      .term { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 22px 30px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 26px; color: var(--accent2); text-align: left; margin-top: 24px; line-height: 1.6; }
+      .term .ok { color: #4ade80; }
+      .json { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 20px 30px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 25px; color: #e6e9f0; text-align: left; margin-top: 24px; line-height: 1.55; }
+      .json .t { color: #4ade80; }
+      .pill { display: inline-block; margin-top: 26px; padding: 10px 22px; border: 1px solid #334155; border-radius: 999px; color: var(--muted); font-size: 22px; }
+      #bar-wrap { position: absolute; left: 140px; right: 140px; bottom: 64px; height: 10px; background: #1e293b; border-radius: 5px; overflow: hidden; }
+      #bar { width: 0%; height: 100%; background: var(--accent); border-radius: 5px; }
+      #foot { position: absolute; bottom: 26px; width: 100%; text-align: center; color: #64748b; font-size: 19px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40" data-width="1280" data-height="720">
+      <div id="scene1" class="scene clip" data-start="0" data-duration="6" data-track-index="0">
+        <h1 id="t1">Vault<span>Pass</span></h1>
+        <h2 id="s1">Prove you're eligible — without showing your papers.</h2>
+        <p id="d1">Built on Terminal 3 · DoraHacks Build+Scale</p>
+      </div>
+      <div id="scene2" class="scene clip" data-start="6" data-duration="7" data-track-index="1">
+        <h2 id="t2">Over 18? Resident in Indonesia? KYC verified?</h2>
+        <p id="d2">Today the answer means <b>sending your KTP to a stranger</b> —<br>and that copy lives forever in someone's chat log.</p>
+      </div>
+      <div id="scene3" class="scene clip" data-start="13" data-duration="7" data-track-index="2">
+        <h2 id="t3">Seal it once.</h2>
+        <div class="term" id="term3">$ npx tsx demo.ts --store<br><span class="ok">✓ Record sealed in your TEE vault</span></div>
+        <p id="d3">Encrypted in the enclave. Only the VaultPass contract can read it.</p>
+      </div>
+      <div id="scene4" class="scene clip" data-start="20" data-duration="8" data-track-index="3">
+        <h2 id="t4">Verifiers ask. They get booleans.</h2>
+        <div class="term" id="term4">$ npx tsx demo.ts --grant --check</div>
+        <div class="json" id="json4">{ "min_age": <span class="t">true</span>, "residency_in": <span class="t">true</span>,<br>&nbsp;&nbsp;"kyc_verified": <span class="t">true</span>, "id_not_expired": <span class="t">true</span> }</div>
+      </div>
+      <div id="scene5" class="scene clip" data-start="28" data-duration="6" data-track-index="4">
+        <h2 id="t5">No name. No date. No number.</h2>
+        <p id="d5">The agent can only <b>check</b> — it can never store, change<br>or delete your record. Every call is logged.</p>
+      </div>
+      <div id="scene6" class="scene clip" data-start="34" data-duration="6" data-track-index="5">
+        <h1 id="t6">Vault<span>Pass</span></h1>
+        <p id="d6">Free on the T3 testnet · github.com/sandi215/vaultpass</p>
+        <span class="pill" id="pill6">Terminal 3 Build+Scale Agent Micro Grant</span>
+      </div>
+      <div id="bar-wrap" class="clip" data-start="0" data-duration="40" data-track-index="6"><div id="bar"></div></div>
+      <div id="foot" class="clip" data-start="0" data-duration="40" data-track-index="7">Demo data is fictional · Contract: fork of the Terminal 3 agent-vault-starter</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, dur) => tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.5, ease: "power2.inOut" }, at);
+      // S1 0-6
+      fade("#t1", 0.2, 0.6); fade("#s1", 0.9, 0.6); fade("#d1", 1.6, 0.5); out("#scene1", 5.5);
+      // S2 6-13
+      fade("#t2", 6.2, 0.6); fade("#d2", 7.0, 0.6); out("#scene2", 12.5);
+      // S3 13-20
+      fade("#t3", 13.2, 0.6); fade("#term3", 13.9, 0.6); fade("#d3", 14.8, 0.5); out("#scene3", 19.5);
+      // S4 20-28
+      fade("#t4", 20.2, 0.6); fade("#term4", 20.9, 0.5); fade("#json4", 21.6, 0.6); out("#scene4", 27.5);
+      // S5 28-34
+      fade("#t5", 28.2, 0.6); fade("#d5", 29.0, 0.6); out("#scene5", 33.5);
+      // S6 34-40
+      fade("#t6", 34.2, 0.6); fade("#d6", 35.0, 0.5); fade("#pill6", 35.7, 0.5);
+      // progress bar 0-40
+      tl.fromTo("#bar", { width: "0%" }, { width: "100%", duration: 40, ease: "none" }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>
