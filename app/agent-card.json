@@ -1,0 +1,23 @@
+{
+  "$schema": "https://eips.ethereum.org/EIPS/eip-8004",
+  "capabilities": [
+    "eligibility-check"
+  ],
+  "description": "Prove you're eligible without showing your papers. VaultPass seals your identity record in a Terminal 3 TEE vault and answers yes/no eligibility questions (over 18? resident in Indonesia? KYC verified? ID valid?) \u2014 verifiers get booleans, never your data.",
+  "did": "did:t3n:4bd83acb1f48401fa4f988fea0f90daf44ee4241",
+  "name": "VaultPass",
+  "services": [
+    {
+      "endpoint": "https://cn-api.sg.testnet.t3n.terminal3.io/api/agent-card/did:t3n:4bd83acb1f48401fa4f988fea0f90daf44ee4241",
+      "type": "A2A"
+    }
+  ],
+  "tags": [
+    "identity",
+    "privacy",
+    "eligibility",
+    "tee",
+    "vaultpass"
+  ],
+  "version": "0.1.0"
+}
