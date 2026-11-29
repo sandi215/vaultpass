@@ -65,7 +65,8 @@ Paste the public card URL into the root README + DoraHacks submission.
   was not run. Re-try from a faster network if it matters.
 - Live run (step 2) not yet executed — it needs the key, which only Aa can
   claim via browser sign-in.
-- Demo video narration is Indonesian (only Piper voice available);
-  on-screen text is English.
+- Demo video narration re-rendered in ENGLISH 29 Nov 2026 (Piper
+  en_US-lessac-medium; STT-verified English, prob 1.0) per the standing
+  all-videos-English rule; on-screen text was already English.
 - Winning is a long shot: only Top 2 of 82 registered hackers get cash and
   Traction is 80% — real adoption can't be guaranteed with a small X reach.
