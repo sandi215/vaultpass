@@ -86,3 +86,6 @@ users to seal the fictional example, count unique DIDs) is in `app/README.md`.
 ## License
 
 Apache-2.0. Contract derived from the Terminal 3 `agent-vault-starter`.
+
+
+**Live agent card (T3N testnet):** https://cn-api.sg.testnet.t3n.terminal3.io/api/agent-card/did:t3n:4bd83acb1f48401fa4f988fea0f90daf44ee4241
